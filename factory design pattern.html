@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Factory Design Pattern Demo</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background: #f5f5f5;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        button {
+            margin-left: 10px;
+            padding: 6px 12px;
+        }
+
+        #output {
+            background: #222;
+            color: #0f0;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Factory Design Pattern</h1>
+    <p>This page demonstrates the JavaScript Factory Pattern by creating different types of vehicles.</p>
+
+    <select id="vehicleType">
+        <option value="car">Car</option>
+        <option value="truck">Truck</option>
+    </select>
+
+    <button id="createBtn">Create Vehicle</button>
+
+    <h2>Output:</h2>
+    <pre id="output"></pre>
+
+    <script>
+        // Vehicle Factory
+        class VehicleFactory {
+            createVehicle(type) {
+                switch (type) {
+                    case "car":
+                        return new Car();
+                    case "truck":
+                        return new Truck();
+                    default:
+                        throw new Error("Unknown vehicle type");
+                }
+            }
+        }
+
+        class Car {
+            constructor() {
+                this.type = "Car";
+                this.wheels = 4;
+            }
+
+            info() {
+                return `Type: ${this.type}, Wheels: ${this.wheels}`;
+            }
+        }
+
+        class Truck {
+            constructor() {
+                this.type = "Truck";
+                this.wheels = 6;
+            }
+
+            info() {
+                return `Type: ${this.type}, Wheels: ${this.wheels}`;
+            }
+        }
+
+        // UI Logic
+        const factory = new VehicleFactory();
+        const output = document.getElementById("output");
+        const btn = document.getElementById("createBtn");
+
+        btn.addEventListener("click", () => {
+            const type = document.getElementById("vehicleType").value;
+            const vehicle = factory.createVehicle(type);
+            output.textContent = vehicle.info();
+        });
+    </script>
+</body>
+</html>
+ 
